@@ -521,6 +521,18 @@
 </div>
 
 <script>
+function getWidgetId() {
+    let pageUrl;
+    try { pageUrl = window.parent.location.href; } 
+    catch(e) { pageUrl = document.referrer || window.location.href; }
+    let hash = 0;
+    for (let i = 0; i < pageUrl.length; i++) {
+        hash = ((hash << 5) - hash) + pageUrl.charCodeAt(i);
+        hash |= 0;
+    }
+    return 'azkar_' + Math.abs(hash).toString(36).substring(0, 10);
+}
+const widgetId = getWidgetId();    
 // ==================== AZKAR DATA ====================
 const azkarData = [
     {
@@ -732,9 +744,9 @@ function darkenColor(hex, percent) {
 }
 
 function loadSettings() {
-    const storedAccent = localStorage.getItem('azkar_accent');
+    const storedAccent = localStorage.getItem(widgetId + '_azkar_accent');
     if (storedAccent) currentAccent = storedAccent;
-    const storedLightMode = localStorage.getItem('azkar_lightMode');
+    const storedLightMode = localStorage.getItem(widgetId + '_azkar_lightMode');
     if (storedLightMode !== null) isLightMode = storedLightMode === 'true';
     document.getElementById('themeToggle').checked = !isLightMode;
     updateTheme();
@@ -753,8 +765,8 @@ function rgbToHex(rgb) {
 }
 
 function saveSettings() {
-    localStorage.setItem('azkar_accent', currentAccent);
-    localStorage.setItem('azkar_lightMode', isLightMode);
+localStorage.setItem(widgetId + '_azkar_accent', currentAccent);
+localStorage.setItem(widgetId + '_azkar_lightMode', isLightMode);
 }
 
 function updateTheme() {
@@ -819,12 +831,12 @@ function applyTheme(accent, element) {
 }
 
 function loadFavorites() {
-    const stored = localStorage.getItem('azkar_favorites');
+    const stored = localStorage.getItem(widgetId + '_azkar_favorites');
     if (stored) favorites = JSON.parse(stored);
     else favorites = [];
 }
 function saveFavorites() {
-    localStorage.setItem('azkar_favorites', JSON.stringify(favorites));
+    localStorage.setItem(widgetId + '_azkar_favorites', JSON.stringify(favorites));
 }
 function isFavorited(cat, idx) {
     return favorites.some(f => f.cat === cat && f.idx === idx);
