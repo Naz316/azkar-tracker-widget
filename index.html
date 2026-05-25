@@ -522,9 +522,15 @@
 
 <script>
 function getWidgetId() {
-    let pageUrl;
-    try { pageUrl = window.parent.location.href; } 
-    catch(e) { pageUrl = document.referrer || window.location.href; }
+    let pageUrl = '';
+    try { 
+        pageUrl = window.parent.location.href; 
+    } catch(e) {
+        pageUrl = document.referrer || '';
+    }
+    if (!pageUrl || pageUrl === 'null' || pageUrl === 'undefined') {
+        pageUrl = window.location.href;
+    }
     let hash = 0;
     for (let i = 0; i < pageUrl.length; i++) {
         hash = ((hash << 5) - hash) + pageUrl.charCodeAt(i);
@@ -744,10 +750,14 @@ function darkenColor(hex, percent) {
 }
 
 function loadSettings() {
-    const storedAccent = localStorage.getItem(widgetId + '_azkar_accent');
+    let storedAccent = localStorage.getItem(widgetId + '_azkar_accent');
+    if (!storedAccent) storedAccent = localStorage.getItem('azkar_accent');
     if (storedAccent) currentAccent = storedAccent;
-    const storedLightMode = localStorage.getItem(widgetId + '_azkar_lightMode');
+    
+    let storedLightMode = localStorage.getItem(widgetId + '_azkar_lightMode');
+    if (storedLightMode === null) storedLightMode = localStorage.getItem('azkar_lightMode');
     if (storedLightMode !== null) isLightMode = storedLightMode === 'true';
+    
     document.getElementById('themeToggle').checked = !isLightMode;
     updateTheme();
     document.querySelectorAll('.color-dot').forEach(dot => {
@@ -831,7 +841,8 @@ function applyTheme(accent, element) {
 }
 
 function loadFavorites() {
-    const stored = localStorage.getItem(widgetId + '_azkar_favorites');
+    let stored = localStorage.getItem(widgetId + '_azkar_favorites');
+    if (!stored) stored = localStorage.getItem('azkar_favorites');
     if (stored) favorites = JSON.parse(stored);
     else favorites = [];
 }
