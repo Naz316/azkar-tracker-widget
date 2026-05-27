@@ -740,6 +740,19 @@ function loadSettings() {
     if (storedAccent) currentAccent = storedAccent;
     const storedLightMode = localStorage.getItem(`azkar_${widgetId}_lightMode`);
     if (storedLightMode !== null) isLightMode = storedLightMode === 'true';
+    
+    // تحميل اللغة المحفوظة
+    const storedLang = localStorage.getItem(`azkar_${widgetId}_lang`);
+    if (storedLang && (storedLang === 'ar' || storedLang === 'en')) {
+        lang = storedLang;
+    } else {
+        lang = 'ar'; // القيمة الافتراضية
+    }
+    // تحديث class الجسم حسب اللغة
+    const body = document.getElementById('bodyNode');
+    body.classList.remove('lang-ar', 'lang-en');
+    body.classList.add('lang-' + lang);
+    
     document.getElementById('themeToggle').checked = !isLightMode;
     updateTheme();
     document.querySelectorAll('.color-dot').forEach(dot => {
@@ -759,6 +772,7 @@ function rgbToHex(rgb) {
 function saveSettings() {
     localStorage.setItem(`azkar_${widgetId}_accent`, currentAccent);
     localStorage.setItem(`azkar_${widgetId}_lightMode`, isLightMode);
+    localStorage.setItem(`azkar_${widgetId}_lang`, lang);
 }
 
 function updateTheme() {
@@ -934,7 +948,6 @@ function setupScrollButtons() {
     downBtn.addEventListener('click', () => { scrollArea.scrollBy({ top: 150, behavior: 'smooth' }); });
 }
 
-// NEW: update scroll button tooltips based on current language
 function updateScrollButtonsLang() {
     const upBtn = document.getElementById('scrollUpBtn');
     const downBtn = document.getElementById('scrollDownBtn');
@@ -1068,7 +1081,7 @@ function render() {
     
     updateFavoriteButtonUI();
     updateColorTooltips();
-    updateScrollButtonsLang();   // update scroll button tooltips
+    updateScrollButtonsLang();
     swapTextOrder();
     document.getElementById('scrollArea').scrollTop = 0;
 }
@@ -1118,6 +1131,9 @@ function changeCat(index) {
 
 function toggleLang() {
     lang = (lang === 'ar') ? 'en' : 'ar';
+    // حفظ اللغة فوراً
+    localStorage.setItem(`azkar_${widgetId}_lang`, lang);
+    
     const body = document.getElementById('bodyNode');
     body.classList.remove('lang-ar', 'lang-en');
     body.classList.add('lang-' + lang);
@@ -1228,7 +1244,7 @@ window.onload = function() {
     initColorMenu(); loadFavorites(); autoSelectByTime(); loadSettings(); setupScrollButtons();
     document.getElementById('themeToggle').addEventListener('change', toggleLightMode); 
     render();
-    updateScrollButtonsLang(); // initial call for correct tooltips
+    updateScrollButtonsLang();
 };
 </script>
 </body>
