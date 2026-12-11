@@ -19,7 +19,10 @@
             --circle-bg-stroke: rgba(255,255,255,0.1);
         }
 
-        * { box-sizing: border-box; }
+        * { 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; /* Removes blue tap flash globally */
+        }
 
         html, body {
             margin: 0; padding: 0;
@@ -63,6 +66,7 @@
             width: 42px; height: 42px; padding: 0;
             display: flex; align-items: center; justify-content: center;
             color: var(--text); font-size: 32px;
+            outline: none;
         }
         .icon-btn img { width: 36px; height: 36px; object-fit: contain; }
 
@@ -88,6 +92,7 @@
             padding: 12px 2px; border-radius: 14px; cursor: pointer;
             font-size: 13px; font-weight: 700; text-align: center;
             transition: 0.15s; display: flex; flex-direction: column; align-items: center;
+            outline: none;
         }
         .tab { color: var(--text-dim); }
         body.light-mode .tab:not(.active) { color: var(--accent); }
@@ -174,6 +179,9 @@
             border-radius: 50%;
             transition: box-shadow 0.3s ease;
             flex-shrink: 0;
+            outline: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent; /* Fixes the blue square */
         }
         .counter-container.completed {
             box-shadow: 0 0 15px var(--accent);
@@ -185,21 +193,18 @@
             100% { transform: scale(1); }
         }
 
-        .counter-container svg { position: absolute; transform: rotate(-90deg); width: 100%; height: 100%; }
+        .counter-container svg { position: absolute; transform: rotate(-90deg); width: 100%; height: 100%; pointer-events: none; }
         .circle-bg { fill: none; stroke: var(--circle-bg-stroke); stroke-width: 6; }
         .circle-progress { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.15s ease; }
         
-        /* ADDED FIX FOR BLUE HIGHLIGHT HERE */
         #circleCount { 
             font-size: 28px; 
             font-weight: 700; 
             z-index: 2; 
-            user-select: none; 
-            -webkit-tap-highlight-color: transparent; 
-            outline: none;
+            pointer-events: none; /* Ensures the click passes through to the container */
         }
 
-        .nav-btn { background: none; border: none; font-size: 22px; cursor: pointer; padding: 10px; }
+        .nav-btn { background: none; border: none; font-size: 22px; cursor: pointer; padding: 10px; outline: none; }
 
         /* --- SCROLL BUTTONS --- */
         .scroll-buttons {
@@ -224,6 +229,7 @@
             font-size: 18px;
             opacity: 0.65;
             border: 2px solid var(--accent);
+            outline: none;
         }
 
         body.light-mode .scroll-btn {
@@ -355,6 +361,7 @@
             background: var(--accent); color: white; display: flex; align-items: center; justify-content: center;
             transition: 0.2s; position: relative;
             opacity: 1;
+            outline: none;
         }
         .action-btn svg { width: 22px; height: 22px; fill: white; }
         .action-btn:hover { filter: brightness(1.2); }
