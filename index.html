@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azkar Tracker Notion</title>
+    <title>Azkar Tracker — Location-Aware</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -19,21 +19,21 @@
             --circle-bg-stroke: rgba(255,255,255,0.1);
         }
 
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+        * { 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; /* Removes blue tap flash globally */
         }
 
         html, body {
             margin: 0; padding: 0;
-            height: 100%;
+            height: 100%; 
         }
 
         body {
             background: transparent;
             font-family: 'Inter', sans-serif;
             width: 100vw;
-            overflow: hidden;
+            overflow: hidden; 
             display: flex;
             justify-content: center;
         }
@@ -41,13 +41,13 @@
         .widget {
             width: 100%;
             height: 100vh;
-            height: 100dvh;
+            height: 100dvh; 
             background-color: var(--bg);
             padding: 20px;
             display: flex; flex-direction: column;
             position: relative;
             transition: background-color 0.3s ease, color 0.3s ease;
-            border: none;
+            border: none; 
         }
 
         /* HEADER */
@@ -99,6 +99,19 @@
         .tab.active { background: var(--accent); color: white; }
         .tab span { font-size: 26px; margin-bottom: 4px; }
 
+        /* LOCATION / TIME STATUS BAR */
+        .tz-status {
+            font-size: 11px;
+            color: var(--text-dim);
+            text-align: center;
+            margin: -6px 0 12px;
+            min-height: 14px;
+            letter-spacing: 0.2px;
+            z-index: 100;
+            transition: color 0.3s ease;
+        }
+        body.light-mode .tz-status { color: #666666; }
+
         /* MAIN CONTENT */
         .main-display {
             flex-grow: 1;
@@ -112,7 +125,7 @@
             justify-content: flex-start;
             scroll-behavior: smooth;
         }
-
+        
         .text-container {
             display: flex;
             flex-direction: column;
@@ -120,12 +133,12 @@
             width: 100%;
         }
         .arabic {
-            font-family: var(--font-arabic);
+            font-family: var(--font-arabic); 
             direction: rtl; line-height: 1.7;
             white-space: pre-wrap;
             transition: all 0.3s ease;
         }
-        .translation {
+        .translation { 
             line-height: 1.5;
             transition: all 0.3s ease;
         }
@@ -181,7 +194,7 @@
             flex-shrink: 0;
             outline: none;
             user-select: none;
-            -webkit-tap-highlight-color: transparent;
+            -webkit-tap-highlight-color: transparent; /* Fixes the blue square */
         }
         .counter-container.completed {
             box-shadow: 0 0 15px var(--accent);
@@ -196,12 +209,12 @@
         .counter-container svg { position: absolute; transform: rotate(-90deg); width: 100%; height: 100%; pointer-events: none; }
         .circle-bg { fill: none; stroke: var(--circle-bg-stroke); stroke-width: 6; }
         .circle-progress { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.15s ease; }
-
-        #circleCount {
-            font-size: 28px;
-            font-weight: 700;
-            z-index: 2;
-            pointer-events: none;
+        
+        #circleCount { 
+            font-size: 28px; 
+            font-weight: 700; 
+            z-index: 2; 
+            pointer-events: none; /* Ensures the click passes through to the container */
         }
 
         .nav-btn { background: none; border: none; font-size: 22px; cursor: pointer; padding: 10px; outline: none; }
@@ -220,7 +233,7 @@
         .scroll-btn {
             width: 42px;
             height: 42px;
-            border-radius: 10px;
+            border-radius: 10px; 
             display: flex;
             align-items: center;
             justify-content: center;
@@ -249,7 +262,7 @@
         }
         body:not(.light-mode) .scroll-btn:hover {
             opacity: 1;
-            border-color: #ffffff;
+            border-color: #ffffff; 
             box-shadow: 0 0 20px #ffffff;
             transform: scale(1.05);
         }
@@ -263,7 +276,7 @@
             width: 280px;
         }
         .menu-popover.show { visibility: visible; opacity: 1; }
-
+        
         .menu-header-row {
             display: flex;
             justify-content: space-between;
@@ -278,7 +291,7 @@
             align-items: center;
             gap: 8px;
         }
-
+        
         .theme-toggle {
             display: flex;
             align-items: center;
@@ -340,7 +353,7 @@
         }
 
         .menu-divider { height: 1px; background: var(--text-dim); margin: 12px 0; border: none; width: 100%; opacity: 0.3; }
-
+        
         .color-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
         .color-dot { width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: 0.15s; display: flex; align-items: center; justify-content: center; }
         .color-dot.active { border-color: var(--text); }
@@ -349,24 +362,8 @@
         .settings-rows { display: flex; flex-direction: column; gap: 12px; }
         .setting-row { display: flex; justify-content: space-between; align-items: center; color: var(--text); font-size: 13px; font-weight: 600; }
         .setting-label { display: flex; align-items: center; gap: 8px; }
-
+        
         .font-slider { width: 100px; accent-color: var(--accent); cursor: pointer; }
-
-        .loc-select {
-            background: rgba(255,255,255,0.1);
-            color: var(--text);
-            border: 1px solid var(--accent);
-            border-radius: 8px;
-            padding: 4px 6px;
-            font-size: 12px;
-            font-family: inherit;
-            outline: none;
-            max-width: 150px;
-            cursor: pointer;
-        }
-        body.light-mode .loc-select { background: #fff; color: #1a1a1a; }
-        .loc-select option { background: #1a1a1a; color: #fff; }
-        body.light-mode .loc-select option { background: #fff; color: #1a1a1a; }
 
         .action-btns {
             display: flex; gap: 10px; margin-top: 10px; padding-top: 10px;
@@ -459,7 +456,7 @@
             .tab { padding: 8px 2px; font-size: 11px; border-radius: 10px; }
             .tab span { font-size: 20px; margin-bottom: 2px; }
             .main-display { padding: 10px; margin-bottom: 8px; border-radius: 15px; }
-
+            
             .footer-controls { height: 65px; }
             .counter-container { width: 65px; height: 65px; }
             #circleCount { font-size: 20px; }
@@ -467,10 +464,10 @@
             .side-info { min-width: 60px; }
             .info-label { font-size: 9px; margin-bottom: 2px; }
             .info-value { font-size: 12px; }
-
+            
             .scroll-buttons { bottom: 75px; right: 8px; gap: 6px; }
             .scroll-btn { width: 32px; height: 32px; font-size: 12px; border-radius: 8px; }
-
+            
             .menu-popover, .share-popup { max-width: 92vw; right: 4vw; }
             .color-menu { gap: 6px; }
             .color-dot { width: 28px; height: 28px; }
@@ -493,7 +490,7 @@
             <button class="icon-btn" onclick="toggleUnifiedMenu()">☰</button>
         </div>
     </div>
-
+    
     <div class="tabs">
         <button class="tab" id="tab0" onclick="changeCat(0)"><span>🛌</span><label id="t0">Waking</label></button>
         <button class="tab" id="tab1" onclick="changeCat(1)"><span>☀️</span><label id="t1">Morning</label></button>
@@ -501,6 +498,8 @@
         <button class="tab" id="tab3" onclick="changeCat(3)"><span>🌙</span><label id="t3">Sleep</label></button>
         <button class="tab" id="tab4" onclick="changeCat(4)"><span>⭐</span><label id="t4">Favorites</label></button>
     </div>
+
+    <div class="tz-status" id="tzStatus"></div>
 
     <div class="main-display" id="scrollArea">
         <div class="text-container" id="textContainer">
@@ -551,7 +550,7 @@
         </div>
         <hr class="menu-divider">
         <div class="color-menu" id="colorMenu"></div>
-
+        
         <div class="menu-section-title"><span>⚙️</span><span id="menuTitleSettings">Settings</span></div>
         <hr class="menu-divider">
         <div class="settings-rows">
@@ -559,7 +558,6 @@
             <div class="setting-row"><div class="setting-label"><span>📳</span><span id="set2">Vibration</span></div><label class="switch"><input type="checkbox" id="chkVibrate" checked><span class="slider"></span></label></div>
             <div class="setting-row"><div class="setting-label"><span>🔄</span><span id="set3">Auto Transfer</span></div><label class="switch"><input type="checkbox" id="chkAuto" checked><span class="slider"></span></label></div>
             <div class="setting-row"><div class="setting-label"><span>📏</span><span id="set4">Font Size</span></div><input type="range" min="16" max="32" value="22" class="font-slider" oninput="changeFontSize(this.value)"></div>
-            <div class="setting-row"><div class="setting-label"><span>📍</span><span id="set5">Location</span></div><select id="locSelect" class="loc-select" onchange="changeLocation(this.value)"></select></div>
             <div class="action-btns">
                 <button class="action-btn" id="btnCopy" onclick="copyDynamicText()" data-tooltip="Copy Text">
                     <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
@@ -572,6 +570,9 @@
                 </button>
                 <button class="action-btn" id="btnRefresh" onclick="location.reload()" data-tooltip="Refresh Widget">
                     <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                </button>
+                <button class="action-btn" id="btnLocate" onclick="requestPreciseLocation()" data-tooltip="Use my location">
+                    <svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
                 </button>
             </div>
         </div>
@@ -675,8 +676,8 @@ const azkarData = [
             "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ أَعُوْذُ بِرَبِّ النَّاسِ ، مَلِكِ النَّاسِ ، إِلٰهِ النَّاسِ ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ، اَلَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ، مِنَ الْجِنَّةِ وَالنَّاسِ.",
             "اَللّٰهُمَّ أَنْتَ رَبِّيْ لَا إِلٰهَ إِلَّا أَنْتَ ، خَلقتَنِيْ وَأَنَا عَبْدُكَ ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتطَعْتُ ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوْءُ لَكَ بِذَنْبِيْ ، فَاغْفِرْ لِيْ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوْبَ إِلَّا أَنْتَ.",
             "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ ، وَأَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوْذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ ، وَأَعُوْذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ.",
-            "اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ الْعافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ ، اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْو وَالْعَافِيَةَ فِيْ دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمالِيْ ، اَللّٰهُمَّ اسْتُرْ عَوْرَاتِيْ وَآمِنْ رَوْعَاتِيْ ، اَللّٰهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ ، وَمِنْ خَلْفِيْ ، وَعَنْ يَّمِيْنِيْ ، وَعَنْ شِمَالِيْ ، وَمِنْ fَوْقِيْ ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ.",
-            "اَللّٰهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ ، فَاطِرَ السَّمٰوَاتِ وَالْأَرْضِ ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ ، أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا أَنْتَ ، أَعُوْذُ بِكَ مِنْ شَرِّ nفْسِيْ ، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِيْ سُوْءًا ، أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ.",
+            "اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ الْعافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ ، اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْو وَالْعَافِيَةَ فِيْ دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمالِيْ ، اَللّٰهُمَّ اسْتُرْ عَوْرَاتِيْ وَآمِنْ رَوْعَاتِيْ ، اَللّٰهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ ، وَمِنْ خَلْفِيْ ، وَعَنْ يَّمِيْنِيْ ، وَعَنْ شِمَالِيْ ، وَمِنْ فَوْقِيْ ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ.",
+            "اَللّٰهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ ، فَاطِرَ السَّمٰوَاتِ وَالْأَرْضِ ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ ، أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا أَنْتَ ، أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِيْ ، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِيْ سُوْءًا ، أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ.",
             "يَا حَيُّ يَا قَيُّوْمُ ، بِرَحْمَتِكَ أَسْتَغِيْثُ ، أَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ ، وَلَا تَكِلْنِيْ إِلَىٰ نَفْسِيْ طَرْفَةَ عَيْنٍ.",
             "اَللّٰهُمَّ مَا أَمْسَىٰ بِيْ مِنْ نِّعْمَةٍ أَوْ بِأَحَدٍ مِّنْ خَلْقِكَ ، فَمِنْكَ وَحْدَكَ لَا شَرِيْكَ لَكَ ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
             "أَمْسَيْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ ، وَعَلَىٰ دِيْنِ نَبِيِّنَا مُحَمَّدٍ ، وَعَلَىٰ مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ حَنِيْفًا مُّسْلِمًا وَّمَا كَانَ مِنَ الْمُشْرِكِيْنَ.",
@@ -716,7 +717,7 @@ const azkarData = [
             "Allah is sufficient for me. There is no god worthy of worship except Him. I have placed my trust in Him only and He is the Lord of the Magnificent Throne.",
             "I am pleased with Allah as my Lord, with Islām as my religion and with Muḥammad ﷺ as my Prophet.",
             "In the Name of Allah, with whose Name nothing can harm in the earth nor in the sky. He is The All-Hearing and All-Knowing.",
-            "SIn the Name of Allah, with whose Name nothing can harm in the earth nor in the sky. He is The All-Hearing and All-Knowing.",
+            "Allah is free from imperfection, and all praise is due to Him. in the earth nor in the sky. He is The All-Hearing and All-Knowing.",
             "There is no god worthy of worship except Allah. He is Alone and He has no partner whatsoever. To Him Alone belong all sovereignty and all praise. He is over all things All-Powerful.",
             "Allah is free from imperfection. All praise be to Allah. Allah is the Greatest.",
             "O Allah, honour and have mercy upon Muhammad and the family of Muhammad as You have honoured and had mercy upon Ibrāhīm and the family of Ibrāhīm. Indeed, You are the Most Praiseworthy, the Most Glorious. O Allah, bless Muhammad and the family of Muhammad as You have blessed Ibrāhīm and the family of Ibrāhīm. Indeed, You are the Most Praiseworthy, the Most Glorious.",
@@ -732,7 +733,7 @@ const azkarData = [
             "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ يَـٰٓأَيُّهَا الْكَافِرُوْنَ ، لَآ أَعْبُدُ مَا تَعْبُدُوْنَ ، وَلَآ أَنْتُمْ عَابِدُوْنَ مَآ أَعْبُدُ ، وَلَآ أَنَا عَابِدٌ مَّا عَبَدْتُّمْ ، وَلَآ أَنْتُم عَابِدُوْنَ مَآ أَعْبُدُ ، لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ.",
             "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ هُوَ اللّٰهُ أَحَدٌ ، اَللّٰهُ الصَّمَدُ ، لَمْ يَلِدْ وَلَمْ يُوْلَدْ ، وَلَمْ يَكُنْ لَّهُ كُفُوًا أَحَدٌ.",
             "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ ، مِنْ شَرِّ مَا خَلَقَ ، وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ، وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.",
-            "بِسْم. اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ أَعُوْذُ بِرَبِّ النَّاسِ ، مَلِكِ النَّاسِ ، إِلٰهِ النَّاسِ ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ، اَلَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ، مِنَ الْجِنَّةِ وَالنَّاسِ.",
+            "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ. قُلْ أَعُوْذُ بِرَبِّ النَّاسِ ، مَلِكِ النَّاسِ ، إِلٰهِ النَّاسِ ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ، اَلَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ، مِنَ الْجِنَّةِ وَالنَّاسِ.",
             "اَللّٰهُ أَكْبَرُ",
             "اَلْحَمْدُ لِلّٰهِ",
             "سُبْحَانَ اللّٰهِ",
@@ -743,7 +744,7 @@ const azkarData = [
             "اَللّٰهُمَّ رَبَّ السَّمٰوَاتِ وَرَبَّ الأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيْمِ ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ ، فَالِقَ الْحَبِّ وَالنَّوَىٰ ، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنجِيْلِ وَالْفُرْقَانِ ، أَعُوْذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ ، اَللّٰهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُوْنَكَ شَيْءٌ ، اِقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ.",
             "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِوَجْهِكَ الْكَرِيْمِ ، وَكَلِمَاتِكَ التَّامَّةِ مِنْ شَرِّ مَا أَنْتَ آخِذٌ بِنَاصِيَتِهِ ، اَللّٰهُمَّ أَنْتَ تَكْشِفُ الْمَغرمَ وَالْمَأْثَمَ ، اَللّٰهُمَّ لَا يُهْزَمُ جُنْدُكَ ، وَلَا يُخْلَفُ وَعْدُكَ ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ ، سُبْحَانَكَ وَبِحَمْدِكَ.",
             "اَللّٰهُمَّ إِنَّكَ خَلَقْتَ نَفْسِيْ وَأَنْتَ تَوَفَّاهَا ، لَكَ مَمَاتُهَا وَمَحْيَاهَا ، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا ، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا ، اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ الْعافِيَة.",
-            "بِسْمِ اللّٰهِ وَضَعْتُ جَنْبِيْ ، اَللّٰهُمَّ اغْفِرْ لِيْ ذَنْبِيْ ، وَأَخْسِئْ شَيْطَانِيْ ، وَفُكَّ رِهَانِيْ ، وَاجْععلْنِيْ فِي النَّدِيِّ الْأَعْلَىٰ.",
+            "بِسْمِ اللّٰهِ وَضَعْتُ جَنْبِيْ ، اَللّٰهُمَّ اغْفِرْ لِيْ ذَنْبِيْ ، وَأَخْسِئْ شَيْطَانِيْ ، وَفُكَّ رِهَانِيْ ، وَاجْعَلْنِيْ فِي النَّدِيِّ الْأَعْلَىٰ.",
             "اَلْحَمْدُ لِلّٰهِ الَّذِيْ كَفَانِيْ وَآوَانِيْ ، اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنِيْ وَسَقَانِيْ ، اَلْحَمْدُ لِلّٰهِ الَّذِيْ مَنَّ عَلَيَّ فَأَفْضَلَ ، اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ بِعِزَّتِكَ أَنْ تُنَجِّيَنِيْ مِنَ النَّارِ.",
             "اَللّٰهُمَّ بِاسْمِكَ أَمُوْتُ وَأَحْيَا.",
             "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ ، وَهو عَلَىٰ كُلِّ شَيْءٍ قَدِيْرٌ ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ ، سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ.",
@@ -805,17 +806,19 @@ function loadSettings() {
     if (storedAccent) currentAccent = storedAccent;
     const storedLightMode = localStorage.getItem(`azkar_${widgetId}_lightMode`);
     if (storedLightMode !== null) isLightMode = storedLightMode === 'true';
-
+    
+    // تحميل اللغة المحفوظة
     const storedLang = localStorage.getItem(`azkar_${widgetId}_lang`);
     if (storedLang && (storedLang === 'ar' || storedLang === 'en')) {
         lang = storedLang;
     } else {
-        lang = 'ar';
+        lang = 'ar'; // القيمة الافتراضية
     }
+    // تحديث class الجسم حسب اللغة
     const body = document.getElementById('bodyNode');
     body.classList.remove('lang-ar', 'lang-en');
     body.classList.add('lang-' + lang);
-
+    
     document.getElementById('themeToggle').checked = !isLightMode;
     updateTheme();
     document.querySelectorAll('.color-dot').forEach(dot => {
@@ -1089,7 +1092,7 @@ function swapTextOrder() {
 function render() {
     const category = getCategoryData(currentCat);
     const isEmptyFav = (currentCat === 4 && favorites.length === 0);
-
+    
     if (isEmptyFav) {
         document.getElementById('arabicText').innerHTML = '<div class="empty-fav">⭐ ' + (lang === 'ar' ? 'لا توجد أذكار في المفضلة بعد. اضغط على زر القلب لإضافتها.' : 'No favorites yet. Tap the heart button to add.') + '</div>';
         document.getElementById('translationText').innerHTML = '';
@@ -1113,7 +1116,7 @@ function render() {
         document.getElementById('repeatVal').innerText = getRepetitionText(targetRep, lang);
         updateCircleProgress(currentCount, targetRep);
     }
-
+    
     for(let i=0;i<5;i++) {
         const tabBtn = document.getElementById('tab'+i);
         if(tabBtn) {
@@ -1121,15 +1124,15 @@ function render() {
             else tabBtn.classList.remove('active');
         }
     }
-
+    
     for(let i=0;i<4;i++) document.getElementById('t'+i).innerText = (lang === 'ar') ? azkarData[i].nameAr : azkarData[i].nameEn;
     document.getElementById('t4').innerText = (lang === 'ar') ? 'المفضلة' : 'Favorites';
-
+    
     const textBank = {
-        ar: { prog: "التقدم", rep: "التكرار", col: "الألوان", set: "الإعدادات", s1: "صوت النقرة", s2: "اهتزاز", s3: "تحويل تلقائي", s4: "حجم الخط", s5: "الموقع", copy: "نسخ النص", share: "مشاركة", refr: "تحديث" },
-        en: { prog: "PROGRESS", rep: "REPEAT", col: "Colors", set: "Settings", s1: "Click Sound", s2: "Vibration", s3: "Auto Transfer", s4: "Font Size", s5: "Location", copy: "Copy Text", share: "Share", refr: "Refresh" }
+        ar: { prog: "التقدم", rep: "التكرار", col: "الألوان", set: "الإعدادات", s1: "صوت النقرة", s2: "اهتزاز", s3: "تحويل تلقائي", s4: "حجم الخط", copy: "نسخ النص", share: "مشاركة", refr: "تحديث", loc: "تحديد موقعي" },
+        en: { prog: "PROGRESS", rep: "REPEAT", col: "Colors", set: "Settings", s1: "Click Sound", s2: "Vibration", s3: "Auto Transfer", s4: "Font Size", copy: "Copy Text", share: "Share", refr: "Refresh", loc: "Use my location" }
     }[lang];
-
+    
     document.getElementById('lblProgress').innerText = textBank.prog;
     document.getElementById('lblRepeat').innerText = textBank.rep;
     document.getElementById('menuTitleColors').innerText = textBank.col;
@@ -1138,16 +1141,24 @@ function render() {
     document.getElementById('set2').innerText = textBank.s2;
     document.getElementById('set3').innerText = textBank.s3;
     document.getElementById('set4').innerText = textBank.s4;
-    document.getElementById('set5').innerText = textBank.s5;
     document.getElementById('btnCopy').setAttribute('data-tooltip', textBank.copy);
     document.getElementById('btnShare').setAttribute('data-tooltip', textBank.share);
     document.getElementById('btnRefresh').setAttribute('data-tooltip', textBank.refr);
-
+    document.getElementById('btnLocate').setAttribute('data-tooltip', textBank.loc);
+    
     updateFavoriteButtonUI();
     updateColorTooltips();
     updateScrollButtonsLang();
     swapTextOrder();
     document.getElementById('scrollArea').scrollTop = 0;
+
+    // keep the location/time status line in sync with the current language
+    if (userLocation) {
+        const nowS = new Date();
+        renderStatus(nowS, computePrayerDates(nowS, userLocation.lat, userLocation.lng, -nowS.getTimezoneOffset() / 60), currentPeriod);
+    } else {
+        renderStatusLegacy();
+    }
 }
 
 function incrementCount() {
@@ -1187,12 +1198,11 @@ function prev() {
     render();
 }
 
-// Track whether the user has manually chosen a category.
-// If they have, auto-timing will not override their choice until reload.
-let userManualCategory = false;
-
-function changeCat(index) {
-    userManualCategory = true;
+function changeCat(index, fromAuto) {
+    if (!fromAuto) {   // user tapped a tab: stop auto-switching until tomorrow
+        autoMode = false;
+        localStorage.setItem(`azkar_${widgetId}_overrideDate`, new Date().toDateString());
+    }
     currentCat = index; currentIndex = 0;
     currentCount = (currentCat === 4 && favorites.length > 0) ? favorites[0]?.count || 0 : 0;
     render();
@@ -1200,12 +1210,12 @@ function changeCat(index) {
 
 function toggleLang() {
     lang = (lang === 'ar') ? 'en' : 'ar';
+    // حفظ اللغة فوراً
     localStorage.setItem(`azkar_${widgetId}_lang`, lang);
-
+    
     const body = document.getElementById('bodyNode');
     body.classList.remove('lang-ar', 'lang-en');
     body.classList.add('lang-' + lang);
-    initLocationSelect();
     render();
 }
 
@@ -1261,179 +1271,287 @@ function changeIcon() {
     document.getElementById('cycleIcon').src = iconGallery[currentIconIdx];
 }
 
-// ==================== PRAYER-TIME BASED AZKAR TIMING ====================
-const ALGERIA_CITIES = [
-    { nameAr: 'الجزائر العاصمة', nameEn: 'Algiers',    lat: 36.7538, lng: 3.0588 },
-    { nameAr: 'وهران',          nameEn: 'Oran',       lat: 35.6971, lng: -0.6308 },
-    { nameAr: 'قسنطينة',        nameEn: 'Constantine',lat: 36.3650, lng: 6.6147 },
-    { nameAr: 'عنابة',          nameEn: 'Annaba',     lat: 36.9000, lng: 7.7667 },
-    { nameAr: 'سطيف',           nameEn: 'Setif',      lat: 36.1898, lng: 5.4108 },
-    { nameAr: 'باتنة',          nameEn: 'Batna',      lat: 35.5550, lng: 6.1741 },
-    { nameAr: 'بجاية',          nameEn: 'Bejaia',     lat: 36.7509, lng: 5.0567 },
-    { nameAr: 'تلمسان',         nameEn: 'Tlemcen',    lat: 34.8783, lng: -1.3150 },
-    { nameAr: 'بسكرة',          nameEn: 'Biskra',     lat: 34.8500, lng: 5.7333 },
-    { nameAr: 'ورقلة',          nameEn: 'Ouargla',    lat: 31.9500, lng: 5.3333 },
-    { nameAr: 'غرداية',         nameEn: 'Ghardaia',   lat: 32.4909, lng: 3.6735 },
-    { nameAr: 'أدرار',          nameEn: 'Adrar',      lat: 27.8742, lng: -0.2939 },
-    { nameAr: 'تمنراست',        nameEn: 'Tamanrasset',lat: 22.7850, lng: 5.5228 }
-];
+// ==================== PRECISE LOCATION-AWARE TIME ENGINE ====================
+// Real prayer boundaries (Fajr / Sunrise / Dhuhr / Asr / Maghrib / Isha) are
+// computed astronomically from EACH visitor's own location + device clock.
+// Two people opening the same widget in different countries automatically
+// see the adhkar category that matches THEIR local time. Recalculated
+// automatically every 30 seconds (and whenever the tab becomes visible).
 
-let azkarLocation = ALGERIA_CITIES[0];
-let lastAutoCat = null;
+let userLocation = null;      // {lat, lng, label, labelAr, source}
+let autoMode = true;          // false after the user taps a tab (until next day)
+let currentPeriod = -1;
 
-function loadLocation() {
-    try {
-        const stored = JSON.parse(localStorage.getItem(`azkar_${widgetId}_loc`) || 'null');
-        if (stored && typeof stored.lat === 'number' && typeof stored.lng === 'number') {
-            azkarLocation = stored;
-        }
-    } catch (e) {}
+// IANA timezone -> representative city coordinates (fallback when GPS is unavailable)
+const ZONE_TABLE = {
+    'Asia/Riyadh': {label:'Riyadh', labelAr:'الرياض', lat:24.7136, lng:46.6753},
+    'Asia/Dubai': {label:'Dubai', labelAr:'دبي', lat:25.2048, lng:55.2708},
+    'Asia/Qatar': {label:'Doha', labelAr:'الدوحة', lat:25.2854, lng:51.5310},
+    'Asia/Kuwait': {label:'Kuwait City', labelAr:'الكويت', lat:29.3759, lng:47.9774},
+    'Asia/Bahrain': {label:'Manama', labelAr:'المنامة', lat:26.2285, lng:50.5860},
+    'Asia/Muscat': {label:'Muscat', labelAr:'مسقط', lat:23.5880, lng:58.3829},
+    'Asia/Baghdad': {label:'Baghdad', labelAr:'بغداد', lat:33.3152, lng:44.3661},
+    'Asia/Amman': {label:'Amman', labelAr:'عمّان', lat:31.9454, lng:35.9284},
+    'Asia/Jerusalem': {label:'Jerusalem', labelAr:'القدس', lat:31.7683, lng:35.2137},
+    'Asia/Beirut': {label:'Beirut', labelAr:'بيروت', lat:33.8938, lng:35.5018},
+    'Asia/Damascus': {label:'Damascus', labelAr:'دمشق', lat:33.5138, lng:36.2765},
+    'Asia/Tehran': {label:'Tehran', labelAr:'طهران', lat:35.6892, lng:51.3890},
+    'Asia/Karachi': {label:'Karachi', labelAr:'كراتشي', lat:24.8607, lng:67.0011},
+    'Asia/Kabul': {label:'Kabul', labelAr:'كابل', lat:34.5553, lng:69.2075},
+    'Asia/Tashkent': {label:'Tashkent', labelAr:'طشقند', lat:41.2995, lng:69.2401},
+    'Asia/Dhaka': {label:'Dhaka', labelAr:'دكا', lat:23.8103, lng:90.4125},
+    'Asia/Kolkata': {label:'Delhi', labelAr:'دلهي', lat:28.7041, lng:77.1025},
+    'Asia/Colombo': {label:'Colombo', labelAr:'كولومبو', lat:6.9271, lng:79.8612},
+    'Asia/Kathmandu': {label:'Kathmandu', labelAr:'كاتماندو', lat:27.7172, lng:85.3240},
+    'Asia/Yangon': {label:'Yangon', labelAr:'رانغون', lat:16.8409, lng:96.1735},
+    'Asia/Bangkok': {label:'Bangkok', labelAr:'بانكوك', lat:13.7563, lng:100.5018},
+    'Asia/Jakarta': {label:'Jakarta', labelAr:'جاكرتا', lat:-6.2088, lng:106.8456},
+    'Asia/Kuala_Lumpur': {label:'Kuala Lumpur', labelAr:'كوالالمبور', lat:3.1390, lng:101.6869},
+    'Asia/Singapore': {label:'Singapore', labelAr:'سنغافورة', lat:1.3521, lng:103.8198},
+    'Asia/Shanghai': {label:'Shanghai', labelAr:'شنغهاي', lat:31.2304, lng:121.4737},
+    'Asia/Hong_Kong': {label:'Hong Kong', labelAr:'هونغ كونغ', lat:22.3193, lng:114.1694},
+    'Asia/Taipei': {label:'Taipei', labelAr:'تايبيه', lat:25.0330, lng:121.5654},
+    'Asia/Tokyo': {label:'Tokyo', labelAr:'طوكيو', lat:35.6762, lng:139.6503},
+    'Asia/Seoul': {label:'Seoul', labelAr:'سول', lat:37.5665, lng:126.9780},
+    'Asia/Manila': {label:'Manila', labelAr:'مانيلا', lat:14.5995, lng:120.9842},
+    'Asia/Ho_Chi_Minh': {label:'Ho Chi Minh City', labelAr:'مدينة هو تشي منه', lat:10.8231, lng:106.6297},
+    'Asia/Ulaanbaatar': {label:'Ulaanbaatar', labelAr:'أولان باتور', lat:47.8864, lng:106.9057},
+    'Europe/London': {label:'London', labelAr:'لندن', lat:51.5074, lng:-0.1278},
+    'Europe/Paris': {label:'Paris', labelAr:'باريس', lat:48.8566, lng:2.3522},
+    'Europe/Berlin': {label:'Berlin', labelAr:'برلين', lat:52.5200, lng:13.4050},
+    'Europe/Madrid': {label:'Madrid', labelAr:'مدريد', lat:40.4168, lng:-3.7038},
+    'Europe/Rome': {label:'Rome', labelAr:'روما', lat:41.9028, lng:12.4964},
+    'Europe/Istanbul': {label:'Istanbul', labelAr:'إسطنبول', lat:41.0082, lng:28.9784},
+    'Europe/Moscow': {label:'Moscow', labelAr:'موسكو', lat:55.7558, lng:37.6173},
+    'Europe/Amsterdam': {label:'Amsterdam', labelAr:'أمستردام', lat:52.3676, lng:4.9041},
+    'Europe/Brussels': {label:'Brussels', labelAr:'بروكسل', lat:50.8503, lng:4.3517},
+    'Europe/Vienna': {label:'Vienna', labelAr:'فيينا', lat:48.2082, lng:16.3738},
+    'Europe/Stockholm': {label:'Stockholm', labelAr:'ستوكهولم', lat:59.3293, lng:18.0686},
+    'Europe/Oslo': {label:'Oslo', labelAr:'أوسلو', lat:59.9139, lng:10.7522},
+    'Europe/Copenhagen': {label:'Copenhagen', labelAr:'كوبنهاغن', lat:55.6761, lng:12.5683},
+    'Europe/Helsinki': {label:'Helsinki', labelAr:'هلسنكي', lat:60.1699, lng:24.9384},
+    'Europe/Dublin': {label:'Dublin', labelAr:'دبلن', lat:53.3498, lng:-6.2603},
+    'Europe/Lisbon': {label:'Lisbon', labelAr:'لشبونة', lat:38.7223, lng:-9.1393},
+    'Europe/Athens': {label:'Athens', labelAr:'أثينا', lat:37.9838, lng:23.7275},
+    'Europe/Zurich': {label:'Zurich', labelAr:'زيورخ', lat:47.3769, lng:8.5417},
+    'Europe/Warsaw': {label:'Warsaw', labelAr:'وارسو', lat:52.2297, lng:21.0122},
+    'Europe/Kyiv': {label:'Kyiv', labelAr:'كييف', lat:50.4501, lng:30.5234},
+    'Africa/Cairo': {label:'Cairo', labelAr:'القاهرة', lat:30.0444, lng:31.2357},
+    'Africa/Tripoli': {label:'Tripoli', labelAr:'طرابلس', lat:32.8872, lng:13.1913},
+    'Africa/Tunis': {label:'Tunis', labelAr:'تونس', lat:36.8065, lng:10.1815},
+    'Africa/Algiers': {label:'Algiers', labelAr:'الجزائر', lat:36.7538, lng:3.0588},
+    'Africa/Casablanca': {label:'Casablanca', labelAr:'الدار البيضاء', lat:33.5731, lng:-7.5898},
+    'Africa/Khartoum': {label:'Khartoum', labelAr:'الخرطوم', lat:15.5007, lng:32.5599},
+    'Africa/Addis_Ababa': {label:'Addis Ababa', labelAr:'أديس أبابا', lat:8.9806, lng:38.7578},
+    'Africa/Nairobi': {label:'Nairobi', labelAr:'نيروبي', lat:-1.2921, lng:36.8219},
+    'Africa/Dar_es_Salaam': {label:'Dar es Salaam', labelAr:'دار السلام', lat:-6.7924, lng:39.2083},
+    'Africa/Lagos': {label:'Lagos', labelAr:'لاغوس', lat:6.5244, lng:3.3792},
+    'Africa/Accra': {label:'Accra', labelAr:'أكرا', lat:5.6037, lng:-0.1870},
+    'Africa/Johannesburg': {label:'Johannesburg', labelAr:'جوهانسبرغ', lat:-26.2041, lng:28.0473},
+    'Africa/Dakar': {label:'Dakar', labelAr:'داكار', lat:14.7167, lng:-17.4677},
+    'America/New_York': {label:'New York', labelAr:'نيويورك', lat:40.7128, lng:-74.0060},
+    'America/Chicago': {label:'Chicago', labelAr:'شيكاغو', lat:41.8781, lng:-87.6298},
+    'America/Denver': {label:'Denver', labelAr:'دنفر', lat:39.7392, lng:-104.9903},
+    'America/Los_Angeles': {label:'Los Angeles', labelAr:'لوس أنجلوس', lat:34.0522, lng:-118.2437},
+    'America/Phoenix': {label:'Phoenix', labelAr:'فينيكس', lat:33.4484, lng:-112.0740},
+    'America/Anchorage': {label:'Anchorage', labelAr:'أنكوراج', lat:61.2181, lng:-149.9003},
+    'America/Toronto': {label:'Toronto', labelAr:'تورونتو', lat:43.6532, lng:-79.3832},
+    'America/Vancouver': {label:'Vancouver', labelAr:'فانكوفر', lat:49.2827, lng:-123.1207},
+    'America/Mexico_City': {label:'Mexico City', labelAr:'مكسيكو سيتي', lat:19.4326, lng:-99.1332},
+    'America/Sao_Paulo': {label:'São Paulo', labelAr:'ساو باولو', lat:-23.5505, lng:-46.6333},
+    'America/Bogota': {label:'Bogotá', labelAr:'بوغوتا', lat:4.7110, lng:-74.0721},
+    'America/Lima': {label:'Lima', labelAr:'ليما', lat:-12.0464, lng:-77.0428},
+    'America/Santiago': {label:'Santiago', labelAr:'سانتياغو', lat:-33.4489, lng:-70.6693},
+    'America/Buenos_Aires': {label:'Buenos Aires', labelAr:'بوينس آيرس', lat:-34.6037, lng:-58.3816},
+    'America/Havana': {label:'Havana', labelAr:'هافانا', lat:23.1136, lng:-82.3666},
+    'Australia/Sydney': {label:'Sydney', labelAr:'سيدني', lat:-33.8688, lng:151.2093},
+    'Australia/Melbourne': {label:'Melbourne', labelAr:'ملبورن', lat:-37.8136, lng:144.9631},
+    'Australia/Perth': {label:'Perth', labelAr:'برث', lat:-31.9505, lng:115.8605},
+    'Australia/Brisbane': {label:'Brisbane', labelAr:'بريزبين', lat:-27.4698, lng:153.0251},
+    'Pacific/Auckland': {label:'Auckland', labelAr:'أوكلاند', lat:-36.8509, lng:174.7645}
+};
+
+const PRAYER_NAMES_EN = {fajr:'Fajr', sunrise:'Sunrise', dhuhr:'Dhuhr', asr:'Asr', isha:'Isha'};
+const PRAYER_NAMES_AR = {fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', asr:'العصر', isha:'العشاء'};
+
+const RAD = Math.PI / 180;
+const clampN = (x, a, b) => Math.max(a, Math.min(b, x));
+const fix360 = a => ((a % 360) + 360) % 360;
+const fix24 = h => ((h % 24) + 24) % 24;
+
+// Astronomical prayer-time calculation for a given local date & coordinates.
+// Fajr 18° / Isha 17° twilight, Asr shadow factor 1 — accurate to ~1 minute.
+function computePrayerHours(date, lat, lng, tzHours) {
+    const startOfYear = new Date(date.getFullYear(), 0, 0);
+    const doy = Math.round((date - startOfYear) / 86400000);
+    const g = fix360(357.529 + 0.98560028 * doy);              // mean anomaly
+    const q = fix360(280.459 + 0.98564736 * doy);              // mean longitude
+    const L = fix360(q + 1.915 * Math.sin(g * RAD) + 0.020 * Math.sin(2 * g * RAD));
+    const e = (23.439 - 0.00000036 * doy) * RAD;               // obliquity
+    const RA = Math.atan2(Math.cos(e) * Math.sin(L * RAD), Math.cos(L * RAD)) / RAD / 15;
+    let eqt = fix24(q / 15 - RA);
+    if (eqt > 12) eqt -= 24;                                   // equation of time (hours)
+    const decl = Math.asin(Math.sin(e) * Math.sin(L * RAD)) / RAD;
+
+    const transit = 12 + tzHours - lng / 15 - eqt;             // apparent solar noon
+
+    const hourAngle = alt => {
+        const c = (Math.sin(alt * RAD) - Math.sin(lat * RAD) * Math.sin(decl * RAD)) /
+                  (Math.cos(lat * RAD) * Math.cos(decl * RAD));
+        return Math.acos(clampN(c, -1, 1)) / RAD;
+    };
+    const asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * RAD))) / RAD;
+
+    return {
+        fajr:    fix24(transit - hourAngle(-18)    / 15),
+        sunrise: fix24(transit - hourAngle(-0.833) / 15),
+        dhuhr:   fix24(transit + 2 / 60),
+        asr:     fix24(transit + hourAngle(asrAlt) / 15),
+        maghrib: fix24(transit + hourAngle(-0.833) / 15),
+        isha:    fix24(transit + hourAngle(-17)    / 15)
+    };
 }
-function saveLocation() {
-    localStorage.setItem(`azkar_${widgetId}_loc`, JSON.stringify(azkarLocation));
-}
 
-function initLocationSelect() {
-    const sel = document.getElementById('locSelect');
-    if (!sel) return;
-    sel.innerHTML = '';
-    ALGERIA_CITIES.forEach((c, i) => {
-        const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = lang === 'ar' ? c.nameAr : c.nameEn;
-        sel.appendChild(opt);
-    });
-    const idx = ALGERIA_CITIES.findIndex(c => c.nameEn === azkarLocation.nameEn);
-    sel.value = idx >= 0 ? idx : 0;
-}
-
-function changeLocation(idx) {
-    const c = ALGERIA_CITIES[Number(idx)];
-    if (!c) return;
-    azkarLocation = c;
-    saveLocation();
-    const should = getAzkarCategoryForNow();
-    lastAutoCat = should;
-    if (!userManualCategory && currentCat !== 4 && currentCat !== should) {
-        currentCat = should;
-        currentIndex = 0;
-        currentCount = 0;
-        render();
-    }
-}
-
-// ---- Astronomy helpers (degrees) ----
-const _d2r = Math.PI / 180;
-const dsin    = d => Math.sin(d * _d2r);
-const dcos    = d => Math.cos(d * _d2r);
-const dtan    = d => Math.tan(d * _d2r);
-const darcsin = x => Math.asin(Math.max(-1, Math.min(1, x))) / _d2r;
-const darccos = x => Math.acos(Math.max(-1, Math.min(1, x))) / _d2r;
-const darctan2 = (y, x) => Math.atan2(y, x) / _d2r;
-const darccot = x => Math.atan(1 / x) / _d2r;
-const fixAngle = a => { a %= 360; return a < 0 ? a + 360 : a; };
-const fixHour  = a => { a %= 24;  return a < 0 ? a + 24  : a; };
-
-function julianDate(y, m, d) {
-    if (m <= 2) { y -= 1; m += 12; }
-    const A = Math.floor(y / 100);
-    const B = 2 - A + Math.floor(A / 4);
-    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
-}
-
-function sunPosition(jd) {
-    const D = jd - 2451545.0;
-    const g = fixAngle(357.529 + 0.98560028 * D);
-    const q = fixAngle(280.459 + 0.98564736 * D);
-    const L = fixAngle(q + 1.915 * dsin(g) + 0.020 * dsin(2 * g));
-    const e = 23.439 - 0.00000036 * D;
-    let RA = darctan2(dcos(e) * dsin(L), dcos(L)) / 15;
-    RA = fixHour(RA);
-    const eqt  = q / 15 - RA;
-    const decl = darcsin(dsin(e) * dsin(L));
-    return { declination: decl, equation: eqt };
-}
-
-function midDay(jd, t) {
-    return fixHour(12 - sunPosition(jd + t).equation);
-}
-
-function sunAngleTime(jd, lat, angle, t, direction) {
-    const decl = sunPosition(jd + t).declination;
-    const noon = midDay(jd, t);
-    const cosArg = (-dsin(angle) - dsin(decl) * dsin(lat)) / (dcos(decl) * dcos(lat));
-    let dt = darccos(cosArg) / 15;
-    if (direction === 'ccw') dt = -dt;
-    return noon + dt;
-}
-
-function asrTime(jd, lat, factor, t) {
-    const decl = sunPosition(jd + t).declination;
-    const angle = -darccot(factor + dtan(Math.abs(lat - decl)));
-    return sunAngleTime(jd, lat, angle, t, 'cw');
-}
-
-function getPrayerTimesForDate(date, lat, lng) {
-    const tz = -date.getTimezoneOffset() / 60;
-    // Shift Julian date to local solar midnight (standard PrayTimes.js approach)
-    const jd = julianDate(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lng / (15 * 24);
-    const FAJR_ANGLE = 18, ISHA_ANGLE = 17, ASR_FACTOR = 1, RISE_SET_ANGLE = 0.833;
-
-    let t = { fajr: 5/24, sunrise: 6/24, dhuhr: 12/24, asr: 13/24, maghrib: 18/24, isha: 18/24 };
-
-    for (let i = 0; i < 2; i++) {
-        const fajr    = sunAngleTime(jd, lat, FAJR_ANGLE,     t.fajr,    'ccw');
-        const sunrise = sunAngleTime(jd, lat, RISE_SET_ANGLE, t.sunrise, 'ccw');
-        const dhuhr   = midDay(jd, t.dhuhr);
-        const asr     = asrTime(jd, lat, ASR_FACTOR, t.asr);
-        const maghrib = sunAngleTime(jd, lat, RISE_SET_ANGLE, t.maghrib, 'cw');
-        const isha    = sunAngleTime(jd, lat, ISHA_ANGLE,     t.isha,    'cw');
-        t = { fajr: fajr/24, sunrise: sunrise/24, dhuhr: dhuhr/24,
-              asr: asr/24, maghrib: maghrib/24, isha: isha/24 };
-    }
-
-    const offset = tz - lng / 15;
-    const base = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0, 0);
+function computePrayerDates(date, lat, lng, tzHours) {
+    const h = computePrayerHours(date, lat, lng, tzHours);
+    const base = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
     const out = {};
-    ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(k => {
-        const hours = fixHour(t[k] * 24 + offset);
-        out[k] = new Date(base.getTime() + hours * 3600000);
-    });
+    for (const k in h) out[k] = new Date(base + h[k] * 3600000);
     return out;
 }
 
-function getAzkarCategoryForNow() {
-    const now = new Date();
-    const p = getPrayerTimesForDate(now, azkarLocation.lat, azkarLocation.lng);
-    const t = now.getTime();
-    const fajr = p.fajr.getTime();
-    const asr  = p.asr.getTime();
-    const isha = p.isha.getTime();
-    const wakeEnd = fajr + 30 * 60000; // 30 min after Fajr
-
-    if (t < fajr) return 3;          // before Fajr → Sleep (previous night)
-    if (t < wakeEnd) return 0;       // Fajr → Fajr+30min → Waking Up
-    if (t < asr) return 1;           // Fajr+30min → Asr → Morning
-    if (t < isha) return 2;          // Asr → Isha → Evening
-    return 3;                        // Isha onwards → Sleep
+// Map the current moment to an adhkar category using prayer boundaries:
+//   Sleep   : Isha   -> Fajr      Evening : Asr     -> Isha
+//   Waking  : Fajr   -> Sunrise   Morning : Sunrise -> Dhuhr
+//   Waking  : Dhuhr  -> Asr   (midday / qaylulah wake-up)
+function periodFromTimes(now, t) {
+    if (now >= t.isha || now < t.fajr) return 3;
+    if (now < t.sunrise) return 0;
+    if (now < t.dhuhr)   return 1;
+    if (now < t.asr)     return 0;
+    return 2;
 }
 
-function startAutoTiming() {
-    lastAutoCat = getAzkarCategoryForNow();
-    if (currentCat !== 4) currentCat = lastAutoCat;
+function nextBoundary(now, times, period) {
+    if (period === 3) {                                    // sleep ends at Fajr
+        if (now < times.fajr) return { key: 'fajr', t: times.fajr };
+        const tomorrow = new Date(now.getTime() + 86400000);
+        const t2 = computePrayerDates(tomorrow, userLocation.lat, userLocation.lng, -tomorrow.getTimezoneOffset() / 60);
+        return { key: 'fajr', t: t2.fajr };
+    }
+    if (period === 0) return now < times.sunrise ? { key: 'sunrise', t: times.sunrise } : { key: 'asr', t: times.asr };
+    if (period === 1) return { key: 'dhuhr', t: times.dhuhr };
+    return { key: 'isha', t: times.isha };
+}
 
-    setInterval(() => {
-        const should = getAzkarCategoryForNow();
-        if (should === lastAutoCat) return; // window hasn't changed
-        lastAutoCat = should;
-        // Respect manual user choice and never override Favorites
-        if (!userManualCategory && currentCat !== 4 && currentCat !== should) {
-            currentCat = should;
-            currentIndex = 0;
-            currentCount = 0;
-            render();
+// Location resolution priority: URL params -> GPS -> device timezone table
+function resolveLocation() {
+    return new Promise(resolve => {
+        const pLat = parseFloat(urlParams.get('lat'));
+        const pLng = parseFloat(urlParams.get('lng'));
+        if (!isNaN(pLat) && !isNaN(pLng)) {
+            resolve({ lat: pLat, lng: pLng,
+                label: urlParams.get('city') || 'Custom location',
+                labelAr: urlParams.get('city') || 'موقع مخصص', source: 'param' });
+            return;
         }
-    }, 60000);
+        const fallback = () => {
+            try {
+                const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                const hit = ZONE_TABLE[zone];
+                if (hit) { resolve(Object.assign({}, hit, { source: 'tz' })); return; }
+            } catch (e) {}
+            resolve(null);
+        };
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude,
+                    label: 'Your location', labelAr: 'موقعك الحالي', source: 'gps' }),
+                fallback,
+                { timeout: 6000, maximumAge: 3600000 }
+            );
+        } else fallback();
+    });
+}
+
+async function initLocation() {
+    userLocation = await resolveLocation();
+    tick();
+}
+
+function requestPreciseLocation() {
+    if (!navigator.geolocation) {
+        alert(lang === 'ar' ? 'المتصفح لا يدعم تحديد الموقع الجغرافي' : 'Geolocation is not supported by this browser');
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude,
+                label: 'Your location', labelAr: 'موقعك الحالي', source: 'gps' };
+            autoMode = true;
+            localStorage.removeItem(`azkar_${widgetId}_overrideDate`);
+            currentPeriod = -1;
+            tick();
+        },
+        err => alert((lang === 'ar' ? 'تعذر تحديد الموقع: ' : 'Could not detect location: ') + err.message),
+        { timeout: 10000 }
+    );
+}
+
+function renderStatus(now, times, period) {
+    const el = document.getElementById('tzStatus');
+    if (!el || !userLocation) return;
+    const locName = lang === 'ar' ? userLocation.labelAr : userLocation.label;
+    const periodName = lang === 'ar' ? azkarData[period].nameAr : azkarData[period].nameEn;
+    const nb = nextBoundary(now, times, period);
+    const bName = (lang === 'ar' ? PRAYER_NAMES_AR : PRAYER_NAMES_EN)[nb.key];
+    const timeStr = nb.t.toLocaleTimeString(lang === 'ar' ? 'ar-SA' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+    const suffix = autoMode ? '' : (lang === 'ar' ? ' • يدوي' : ' • manual');
+    el.innerText = '📍 ' + locName + ' • ' +
+        (lang === 'ar' ? 'أذكار ' + periodName + ' حتى ' : periodName + ' adhkar until ') +
+        bName + ' ' + timeStr + suffix;
+}
+
+function renderStatusLegacy() {
+    const el = document.getElementById('tzStatus');
+    if (!el) return;
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    el.innerText = '📍 ' + (zone || (lang === 'ar' ? 'منطقة زمنية غير معروفة' : 'Unknown timezone')) +
+        (lang === 'ar' ? ' • أوقات تقريبية — اسمح بالموقع لدقة أعلى' : ' • approximate times — allow location for precision');
+}
+
+// Approximate fixed-hour fallback (only used if location cannot be resolved at all)
+function legacyAutoSelect() {
+    const hr = new Date().getHours() + new Date().getMinutes() / 60;
+    let p;
+    if (hr >= 5 && hr < 12) p = 1;
+    else if (hr >= 15.5 && hr < 19) p = 2;
+    else if (hr >= 19 || hr < 5) p = 3;
+    else p = 0;
+    if (p !== currentPeriod) { currentPeriod = p; changeCat(p, true); }
+}
+
+function tick() {
+    try {
+        // Manual tab choice lasts until the next local day, then auto resumes
+        const todayStr = new Date().toDateString();
+        autoMode = localStorage.getItem(`azkar_${widgetId}_overrideDate`) !== todayStr;
+
+        if (!userLocation) { legacyAutoSelect(); renderStatusLegacy(); return; }
+
+        const now = new Date();
+        const tz = -now.getTimezoneOffset() / 60;
+        const times = computePrayerDates(now, userLocation.lat, userLocation.lng, tz);
+        const period = periodFromTimes(now, times);
+        if (autoMode && period !== currentPeriod) {
+            currentPeriod = period;
+            changeCat(period, true);       // auto switch — resets user override flag path
+        } else {
+            currentPeriod = period;
+        }
+        renderStatus(now, times, period);
+    } catch (e) { /* never let the timer break the widget */ }
 }
 
 function toggleSharePopup() {
@@ -1477,16 +1595,13 @@ function initColorMenu() {
 }
 
 window.onload = function() {
-    initColorMenu();
-    loadFavorites();
-    loadSettings();
-    loadLocation();
-    initLocationSelect();
-    setupScrollButtons();
+    initColorMenu(); loadFavorites(); loadSettings(); setupScrollButtons();
     document.getElementById('themeToggle').addEventListener('change', toggleLightMode);
-    startAutoTiming();
     render();
     updateScrollButtonsLang();
+    initLocation();                       // detect location, then select the precise category
+    setInterval(tick, 30000);             // keep it updated automatically
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 };
 </script>
 </body>
