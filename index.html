@@ -19,21 +19,21 @@
             --circle-bg-stroke: rgba(255,255,255,0.1);
         }
 
-        * { 
-            box-sizing: border-box; 
-            -webkit-tap-highlight-color: transparent; /* Removes blue tap flash globally */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html, body {
             margin: 0; padding: 0;
-            height: 100%; 
+            height: 100%;
         }
 
         body {
             background: transparent;
             font-family: 'Inter', sans-serif;
             width: 100vw;
-            overflow: hidden; 
+            overflow: hidden;
             display: flex;
             justify-content: center;
         }
@@ -41,13 +41,13 @@
         .widget {
             width: 100%;
             height: 100vh;
-            height: 100dvh; 
+            height: 100dvh;
             background-color: var(--bg);
             padding: 20px;
             display: flex; flex-direction: column;
             position: relative;
             transition: background-color 0.3s ease, color 0.3s ease;
-            border: none; 
+            border: none;
         }
 
         /* HEADER */
@@ -112,7 +112,7 @@
             justify-content: flex-start;
             scroll-behavior: smooth;
         }
-        
+
         .text-container {
             display: flex;
             flex-direction: column;
@@ -120,12 +120,12 @@
             width: 100%;
         }
         .arabic {
-            font-family: var(--font-arabic); 
+            font-family: var(--font-arabic);
             direction: rtl; line-height: 1.7;
             white-space: pre-wrap;
             transition: all 0.3s ease;
         }
-        .translation { 
+        .translation {
             line-height: 1.5;
             transition: all 0.3s ease;
         }
@@ -181,7 +181,7 @@
             flex-shrink: 0;
             outline: none;
             user-select: none;
-            -webkit-tap-highlight-color: transparent; /* Fixes the blue square */
+            -webkit-tap-highlight-color: transparent;
         }
         .counter-container.completed {
             box-shadow: 0 0 15px var(--accent);
@@ -196,12 +196,12 @@
         .counter-container svg { position: absolute; transform: rotate(-90deg); width: 100%; height: 100%; pointer-events: none; }
         .circle-bg { fill: none; stroke: var(--circle-bg-stroke); stroke-width: 6; }
         .circle-progress { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.15s ease; }
-        
-        #circleCount { 
-            font-size: 28px; 
-            font-weight: 700; 
-            z-index: 2; 
-            pointer-events: none; /* Ensures the click passes through to the container */
+
+        #circleCount {
+            font-size: 28px;
+            font-weight: 700;
+            z-index: 2;
+            pointer-events: none;
         }
 
         .nav-btn { background: none; border: none; font-size: 22px; cursor: pointer; padding: 10px; outline: none; }
@@ -220,7 +220,7 @@
         .scroll-btn {
             width: 42px;
             height: 42px;
-            border-radius: 10px; 
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -249,7 +249,7 @@
         }
         body:not(.light-mode) .scroll-btn:hover {
             opacity: 1;
-            border-color: #ffffff; 
+            border-color: #ffffff;
             box-shadow: 0 0 20px #ffffff;
             transform: scale(1.05);
         }
@@ -263,7 +263,7 @@
             width: 280px;
         }
         .menu-popover.show { visibility: visible; opacity: 1; }
-        
+
         .menu-header-row {
             display: flex;
             justify-content: space-between;
@@ -278,7 +278,7 @@
             align-items: center;
             gap: 8px;
         }
-        
+
         .theme-toggle {
             display: flex;
             align-items: center;
@@ -340,7 +340,7 @@
         }
 
         .menu-divider { height: 1px; background: var(--text-dim); margin: 12px 0; border: none; width: 100%; opacity: 0.3; }
-        
+
         .color-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
         .color-dot { width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: 0.15s; display: flex; align-items: center; justify-content: center; }
         .color-dot.active { border-color: var(--text); }
@@ -349,8 +349,24 @@
         .settings-rows { display: flex; flex-direction: column; gap: 12px; }
         .setting-row { display: flex; justify-content: space-between; align-items: center; color: var(--text); font-size: 13px; font-weight: 600; }
         .setting-label { display: flex; align-items: center; gap: 8px; }
-        
+
         .font-slider { width: 100px; accent-color: var(--accent); cursor: pointer; }
+
+        .loc-select {
+            background: rgba(255,255,255,0.1);
+            color: var(--text);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 4px 6px;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            max-width: 150px;
+            cursor: pointer;
+        }
+        body.light-mode .loc-select { background: #fff; color: #1a1a1a; }
+        .loc-select option { background: #1a1a1a; color: #fff; }
+        body.light-mode .loc-select option { background: #fff; color: #1a1a1a; }
 
         .action-btns {
             display: flex; gap: 10px; margin-top: 10px; padding-top: 10px;
@@ -443,7 +459,7 @@
             .tab { padding: 8px 2px; font-size: 11px; border-radius: 10px; }
             .tab span { font-size: 20px; margin-bottom: 2px; }
             .main-display { padding: 10px; margin-bottom: 8px; border-radius: 15px; }
-            
+
             .footer-controls { height: 65px; }
             .counter-container { width: 65px; height: 65px; }
             #circleCount { font-size: 20px; }
@@ -451,10 +467,10 @@
             .side-info { min-width: 60px; }
             .info-label { font-size: 9px; margin-bottom: 2px; }
             .info-value { font-size: 12px; }
-            
+
             .scroll-buttons { bottom: 75px; right: 8px; gap: 6px; }
             .scroll-btn { width: 32px; height: 32px; font-size: 12px; border-radius: 8px; }
-            
+
             .menu-popover, .share-popup { max-width: 92vw; right: 4vw; }
             .color-menu { gap: 6px; }
             .color-dot { width: 28px; height: 28px; }
@@ -477,7 +493,7 @@
             <button class="icon-btn" onclick="toggleUnifiedMenu()">☰</button>
         </div>
     </div>
-    
+
     <div class="tabs">
         <button class="tab" id="tab0" onclick="changeCat(0)"><span>🛌</span><label id="t0">Waking</label></button>
         <button class="tab" id="tab1" onclick="changeCat(1)"><span>☀️</span><label id="t1">Morning</label></button>
@@ -535,7 +551,7 @@
         </div>
         <hr class="menu-divider">
         <div class="color-menu" id="colorMenu"></div>
-        
+
         <div class="menu-section-title"><span>⚙️</span><span id="menuTitleSettings">Settings</span></div>
         <hr class="menu-divider">
         <div class="settings-rows">
@@ -543,6 +559,7 @@
             <div class="setting-row"><div class="setting-label"><span>📳</span><span id="set2">Vibration</span></div><label class="switch"><input type="checkbox" id="chkVibrate" checked><span class="slider"></span></label></div>
             <div class="setting-row"><div class="setting-label"><span>🔄</span><span id="set3">Auto Transfer</span></div><label class="switch"><input type="checkbox" id="chkAuto" checked><span class="slider"></span></label></div>
             <div class="setting-row"><div class="setting-label"><span>📏</span><span id="set4">Font Size</span></div><input type="range" min="16" max="32" value="22" class="font-slider" oninput="changeFontSize(this.value)"></div>
+            <div class="setting-row"><div class="setting-label"><span>📍</span><span id="set5">Location</span></div><select id="locSelect" class="loc-select" onchange="changeLocation(this.value)"></select></div>
             <div class="action-btns">
                 <button class="action-btn" id="btnCopy" onclick="copyDynamicText()" data-tooltip="Copy Text">
                     <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
@@ -788,19 +805,17 @@ function loadSettings() {
     if (storedAccent) currentAccent = storedAccent;
     const storedLightMode = localStorage.getItem(`azkar_${widgetId}_lightMode`);
     if (storedLightMode !== null) isLightMode = storedLightMode === 'true';
-    
-    // تحميل اللغة المحفوظة
+
     const storedLang = localStorage.getItem(`azkar_${widgetId}_lang`);
     if (storedLang && (storedLang === 'ar' || storedLang === 'en')) {
         lang = storedLang;
     } else {
-        lang = 'ar'; // القيمة الافتراضية
+        lang = 'ar';
     }
-    // تحديث class الجسم حسب اللغة
     const body = document.getElementById('bodyNode');
     body.classList.remove('lang-ar', 'lang-en');
     body.classList.add('lang-' + lang);
-    
+
     document.getElementById('themeToggle').checked = !isLightMode;
     updateTheme();
     document.querySelectorAll('.color-dot').forEach(dot => {
@@ -1074,7 +1089,7 @@ function swapTextOrder() {
 function render() {
     const category = getCategoryData(currentCat);
     const isEmptyFav = (currentCat === 4 && favorites.length === 0);
-    
+
     if (isEmptyFav) {
         document.getElementById('arabicText').innerHTML = '<div class="empty-fav">⭐ ' + (lang === 'ar' ? 'لا توجد أذكار في المفضلة بعد. اضغط على زر القلب لإضافتها.' : 'No favorites yet. Tap the heart button to add.') + '</div>';
         document.getElementById('translationText').innerHTML = '';
@@ -1098,7 +1113,7 @@ function render() {
         document.getElementById('repeatVal').innerText = getRepetitionText(targetRep, lang);
         updateCircleProgress(currentCount, targetRep);
     }
-    
+
     for(let i=0;i<5;i++) {
         const tabBtn = document.getElementById('tab'+i);
         if(tabBtn) {
@@ -1106,15 +1121,15 @@ function render() {
             else tabBtn.classList.remove('active');
         }
     }
-    
+
     for(let i=0;i<4;i++) document.getElementById('t'+i).innerText = (lang === 'ar') ? azkarData[i].nameAr : azkarData[i].nameEn;
     document.getElementById('t4').innerText = (lang === 'ar') ? 'المفضلة' : 'Favorites';
-    
+
     const textBank = {
-        ar: { prog: "التقدم", rep: "التكرار", col: "الألوان", set: "الإعدادات", s1: "صوت النقرة", s2: "اهتزاز", s3: "تحويل تلقائي", s4: "حجم الخط", copy: "نسخ النص", share: "مشاركة", refr: "تحديث" },
-        en: { prog: "PROGRESS", rep: "REPEAT", col: "Colors", set: "Settings", s1: "Click Sound", s2: "Vibration", s3: "Auto Transfer", s4: "Font Size", copy: "Copy Text", share: "Share", refr: "Refresh" }
+        ar: { prog: "التقدم", rep: "التكرار", col: "الألوان", set: "الإعدادات", s1: "صوت النقرة", s2: "اهتزاز", s3: "تحويل تلقائي", s4: "حجم الخط", s5: "الموقع", copy: "نسخ النص", share: "مشاركة", refr: "تحديث" },
+        en: { prog: "PROGRESS", rep: "REPEAT", col: "Colors", set: "Settings", s1: "Click Sound", s2: "Vibration", s3: "Auto Transfer", s4: "Font Size", s5: "Location", copy: "Copy Text", share: "Share", refr: "Refresh" }
     }[lang];
-    
+
     document.getElementById('lblProgress').innerText = textBank.prog;
     document.getElementById('lblRepeat').innerText = textBank.rep;
     document.getElementById('menuTitleColors').innerText = textBank.col;
@@ -1123,10 +1138,11 @@ function render() {
     document.getElementById('set2').innerText = textBank.s2;
     document.getElementById('set3').innerText = textBank.s3;
     document.getElementById('set4').innerText = textBank.s4;
+    document.getElementById('set5').innerText = textBank.s5;
     document.getElementById('btnCopy').setAttribute('data-tooltip', textBank.copy);
     document.getElementById('btnShare').setAttribute('data-tooltip', textBank.share);
     document.getElementById('btnRefresh').setAttribute('data-tooltip', textBank.refr);
-    
+
     updateFavoriteButtonUI();
     updateColorTooltips();
     updateScrollButtonsLang();
@@ -1171,7 +1187,12 @@ function prev() {
     render();
 }
 
+// Track whether the user has manually chosen a category.
+// If they have, auto-timing will not override their choice until reload.
+let userManualCategory = false;
+
 function changeCat(index) {
+    userManualCategory = true;
     currentCat = index; currentIndex = 0;
     currentCount = (currentCat === 4 && favorites.length > 0) ? favorites[0]?.count || 0 : 0;
     render();
@@ -1179,12 +1200,12 @@ function changeCat(index) {
 
 function toggleLang() {
     lang = (lang === 'ar') ? 'en' : 'ar';
-    // حفظ اللغة فوراً
     localStorage.setItem(`azkar_${widgetId}_lang`, lang);
-    
+
     const body = document.getElementById('bodyNode');
     body.classList.remove('lang-ar', 'lang-en');
     body.classList.add('lang-' + lang);
+    initLocationSelect();
     render();
 }
 
@@ -1240,12 +1261,179 @@ function changeIcon() {
     document.getElementById('cycleIcon').src = iconGallery[currentIconIdx];
 }
 
-function autoSelectByTime() {
-    const hr = new Date().getHours();
-    if (hr >= 5 && hr < 12) currentCat = 1;
-    else if (hr >= 16 && hr < 20) currentCat = 2;
-    else if (hr >= 20 || hr < 5) currentCat = 3;
-    else currentCat = 0;
+// ==================== PRAYER-TIME BASED AZKAR TIMING ====================
+const ALGERIA_CITIES = [
+    { nameAr: 'الجزائر العاصمة', nameEn: 'Algiers',    lat: 36.7538, lng: 3.0588 },
+    { nameAr: 'وهران',          nameEn: 'Oran',       lat: 35.6971, lng: -0.6308 },
+    { nameAr: 'قسنطينة',        nameEn: 'Constantine',lat: 36.3650, lng: 6.6147 },
+    { nameAr: 'عنابة',          nameEn: 'Annaba',     lat: 36.9000, lng: 7.7667 },
+    { nameAr: 'سطيف',           nameEn: 'Setif',      lat: 36.1898, lng: 5.4108 },
+    { nameAr: 'باتنة',          nameEn: 'Batna',      lat: 35.5550, lng: 6.1741 },
+    { nameAr: 'بجاية',          nameEn: 'Bejaia',     lat: 36.7509, lng: 5.0567 },
+    { nameAr: 'تلمسان',         nameEn: 'Tlemcen',    lat: 34.8783, lng: -1.3150 },
+    { nameAr: 'بسكرة',          nameEn: 'Biskra',     lat: 34.8500, lng: 5.7333 },
+    { nameAr: 'ورقلة',          nameEn: 'Ouargla',    lat: 31.9500, lng: 5.3333 },
+    { nameAr: 'غرداية',         nameEn: 'Ghardaia',   lat: 32.4909, lng: 3.6735 },
+    { nameAr: 'أدرار',          nameEn: 'Adrar',      lat: 27.8742, lng: -0.2939 },
+    { nameAr: 'تمنراست',        nameEn: 'Tamanrasset',lat: 22.7850, lng: 5.5228 }
+];
+
+let azkarLocation = ALGERIA_CITIES[0];
+let lastAutoCat = null;
+
+function loadLocation() {
+    try {
+        const stored = JSON.parse(localStorage.getItem(`azkar_${widgetId}_loc`) || 'null');
+        if (stored && typeof stored.lat === 'number' && typeof stored.lng === 'number') {
+            azkarLocation = stored;
+        }
+    } catch (e) {}
+}
+function saveLocation() {
+    localStorage.setItem(`azkar_${widgetId}_loc`, JSON.stringify(azkarLocation));
+}
+
+function initLocationSelect() {
+    const sel = document.getElementById('locSelect');
+    if (!sel) return;
+    sel.innerHTML = '';
+    ALGERIA_CITIES.forEach((c, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = lang === 'ar' ? c.nameAr : c.nameEn;
+        sel.appendChild(opt);
+    });
+    const idx = ALGERIA_CITIES.findIndex(c => c.nameEn === azkarLocation.nameEn);
+    sel.value = idx >= 0 ? idx : 0;
+}
+
+function changeLocation(idx) {
+    const c = ALGERIA_CITIES[Number(idx)];
+    if (!c) return;
+    azkarLocation = c;
+    saveLocation();
+    const should = getAzkarCategoryForNow();
+    lastAutoCat = should;
+    if (!userManualCategory && currentCat !== 4 && currentCat !== should) {
+        currentCat = should;
+        currentIndex = 0;
+        currentCount = 0;
+        render();
+    }
+}
+
+// ---- Astronomy helpers (degrees) ----
+const _d2r = Math.PI / 180;
+const dsin    = d => Math.sin(d * _d2r);
+const dcos    = d => Math.cos(d * _d2r);
+const dtan    = d => Math.tan(d * _d2r);
+const darcsin = x => Math.asin(Math.max(-1, Math.min(1, x))) / _d2r;
+const darccos = x => Math.acos(Math.max(-1, Math.min(1, x))) / _d2r;
+const darctan2 = (y, x) => Math.atan2(y, x) / _d2r;
+const darccot = x => Math.atan(1 / x) / _d2r;
+const fixAngle = a => { a %= 360; return a < 0 ? a + 360 : a; };
+const fixHour  = a => { a %= 24;  return a < 0 ? a + 24  : a; };
+
+function julianDate(y, m, d) {
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+
+function sunPosition(jd) {
+    const D = jd - 2451545.0;
+    const g = fixAngle(357.529 + 0.98560028 * D);
+    const q = fixAngle(280.459 + 0.98564736 * D);
+    const L = fixAngle(q + 1.915 * dsin(g) + 0.020 * dsin(2 * g));
+    const e = 23.439 - 0.00000036 * D;
+    let RA = darctan2(dcos(e) * dsin(L), dcos(L)) / 15;
+    RA = fixHour(RA);
+    const eqt  = q / 15 - RA;
+    const decl = darcsin(dsin(e) * dsin(L));
+    return { declination: decl, equation: eqt };
+}
+
+function midDay(jd, t) {
+    return fixHour(12 - sunPosition(jd + t).equation);
+}
+
+function sunAngleTime(jd, lat, angle, t, direction) {
+    const decl = sunPosition(jd + t).declination;
+    const noon = midDay(jd, t);
+    const cosArg = (-dsin(angle) - dsin(decl) * dsin(lat)) / (dcos(decl) * dcos(lat));
+    let dt = darccos(cosArg) / 15;
+    if (direction === 'ccw') dt = -dt;
+    return noon + dt;
+}
+
+function asrTime(jd, lat, factor, t) {
+    const decl = sunPosition(jd + t).declination;
+    const angle = -darccot(factor + dtan(Math.abs(lat - decl)));
+    return sunAngleTime(jd, lat, angle, t, 'cw');
+}
+
+function getPrayerTimesForDate(date, lat, lng) {
+    const tz = -date.getTimezoneOffset() / 60;
+    // Shift Julian date to local solar midnight (standard PrayTimes.js approach)
+    const jd = julianDate(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lng / (15 * 24);
+    const FAJR_ANGLE = 18, ISHA_ANGLE = 17, ASR_FACTOR = 1, RISE_SET_ANGLE = 0.833;
+
+    let t = { fajr: 5/24, sunrise: 6/24, dhuhr: 12/24, asr: 13/24, maghrib: 18/24, isha: 18/24 };
+
+    for (let i = 0; i < 2; i++) {
+        const fajr    = sunAngleTime(jd, lat, FAJR_ANGLE,     t.fajr,    'ccw');
+        const sunrise = sunAngleTime(jd, lat, RISE_SET_ANGLE, t.sunrise, 'ccw');
+        const dhuhr   = midDay(jd, t.dhuhr);
+        const asr     = asrTime(jd, lat, ASR_FACTOR, t.asr);
+        const maghrib = sunAngleTime(jd, lat, RISE_SET_ANGLE, t.maghrib, 'cw');
+        const isha    = sunAngleTime(jd, lat, ISHA_ANGLE,     t.isha,    'cw');
+        t = { fajr: fajr/24, sunrise: sunrise/24, dhuhr: dhuhr/24,
+              asr: asr/24, maghrib: maghrib/24, isha: isha/24 };
+    }
+
+    const offset = tz - lng / 15;
+    const base = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0, 0);
+    const out = {};
+    ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(k => {
+        const hours = fixHour(t[k] * 24 + offset);
+        out[k] = new Date(base.getTime() + hours * 3600000);
+    });
+    return out;
+}
+
+function getAzkarCategoryForNow() {
+    const now = new Date();
+    const p = getPrayerTimesForDate(now, azkarLocation.lat, azkarLocation.lng);
+    const t = now.getTime();
+    const fajr = p.fajr.getTime();
+    const asr  = p.asr.getTime();
+    const isha = p.isha.getTime();
+    const wakeEnd = fajr + 30 * 60000; // 30 min after Fajr
+
+    if (t < fajr) return 3;          // before Fajr → Sleep (previous night)
+    if (t < wakeEnd) return 0;       // Fajr → Fajr+30min → Waking Up
+    if (t < asr) return 1;           // Fajr+30min → Asr → Morning
+    if (t < isha) return 2;          // Asr → Isha → Evening
+    return 3;                        // Isha onwards → Sleep
+}
+
+function startAutoTiming() {
+    lastAutoCat = getAzkarCategoryForNow();
+    if (currentCat !== 4) currentCat = lastAutoCat;
+
+    setInterval(() => {
+        const should = getAzkarCategoryForNow();
+        if (should === lastAutoCat) return; // window hasn't changed
+        lastAutoCat = should;
+        // Respect manual user choice and never override Favorites
+        if (!userManualCategory && currentCat !== 4 && currentCat !== should) {
+            currentCat = should;
+            currentIndex = 0;
+            currentCount = 0;
+            render();
+        }
+    }, 60000);
 }
 
 function toggleSharePopup() {
@@ -1289,8 +1477,14 @@ function initColorMenu() {
 }
 
 window.onload = function() {
-    initColorMenu(); loadFavorites(); autoSelectByTime(); loadSettings(); setupScrollButtons();
-    document.getElementById('themeToggle').addEventListener('change', toggleLightMode); 
+    initColorMenu();
+    loadFavorites();
+    loadSettings();
+    loadLocation();
+    initLocationSelect();
+    setupScrollButtons();
+    document.getElementById('themeToggle').addEventListener('change', toggleLightMode);
+    startAutoTiming();
     render();
     updateScrollButtonsLang();
 };
